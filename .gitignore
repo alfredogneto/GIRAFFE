@@ -1,5 +1,6 @@
 build/
 dependencies/
-
+inputs/
+inputs-results/
 .vs
 .vscode
