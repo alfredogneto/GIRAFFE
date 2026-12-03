@@ -43,7 +43,7 @@ Monitor::Monitor()
 	alloced_files = false;
 
 	contact_special_output = false;
-	print_times = true;
+	print_times = false;
 
 	monitor_nodes_exists = false;
 	monitor_elements_exists = false;

@@ -4,3 +4,5 @@ inputs/
 inputs-results/
 .vs
 .vscode
+__pycache__/
+.pytest_cache/
