@@ -3130,7 +3130,7 @@ Sample 10
 RayleighDamping Alpha 0 Beta 0 Update 0
 NewmarkCoefficients Beta 0.3 Gamma 0.5
 Dynamic 8
-EndTime 11247
+EndTime 2207
 TimeStep 1
 MaxTimeStep 50
 MinTimeStep 1e-8
@@ -3138,7 +3138,7 @@ MaxIt 15
 MinIt 3
 ConvIncrease 10
 IncFactor 1.1
-Sample 1
+Sample 100
 RayleighDamping Alpha 0 Beta 0 Update 0
 NewmarkCoefficients Beta 0.3 Gamma 0.5
 
@@ -3147,7 +3147,7 @@ Loads 1
 PipeLoad 1 ElementSet 1 NTimes 2
 //Time P0I P0E RhoI RhoE
 7 0 0 0 0
-11247 20000000 0 0 0
+5007 20000000 0 0 0
 
 //Creation of displacements
 Displacements 	3
