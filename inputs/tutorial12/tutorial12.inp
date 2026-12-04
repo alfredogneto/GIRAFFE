@@ -166,7 +166,7 @@ G 0 0 -9.81 BoolTable 1
 SolverOptions
 Processors	6	LinSys	Direct	
 
-Monitor	Sample 1
+Monitor	Sample 100
 MonitorNodes	7	5	6
 
 
