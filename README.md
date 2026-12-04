@@ -11,7 +11,6 @@
 - [Disclaimer](#disclaimer)
 
 #  Introduction
-#  Introduction
 **Giraffe** is the acronym of “Generic Interface Readily Accessible for Finite Elements”. It is a platform coded in C++, with the objective of generating a base interface to be used by researchers, to implement their finite element formulations. It was already employed for modeling structural problems, with beam, shell, and rigid body elements. It also has discrete element method capabilities, particularly handling polyhedral elements. **Giraffe** has resources to switch on/off boundary conditions, loads, joints, contacts, etc. straightforwardly. This leads to creating scenarios where load sequence is an issue. Furthermore, it provides numerical strategies to achieve solutions to challenging nonlinear problems. Also, post-processing possibilities are convenient, with an organized set of post files, which is automatically generated for using [Paraview](https://www.paraview.org/). **Giraffe** has a proper input file format, documented in its [user's manual](/documentation/Giraffe%20User's%20Manual%20v2.0.124.pdf).
 
 The platform is coded in a way that permits embracing new elements, novel contact formulations, and proposition of constraint equations, among other features. With that aim, the **Giraffe** code was started in 2014 by [Prof. Alfredo Gay Neto](http://sites.poli.usp.br/p/alfredo.gay/), at the University of Sao Paulo, Brazil.
@@ -43,6 +42,8 @@ git clone https://github.com/alfredogneto/GIRAFFE.git
   `install_dependencies.bat`: creates a `/dependencies` folder, clones [exprtk](https://github.com/ArashPartow/exprtk.git), [Eigen](https://gitlab.com/libeigen/eigen.git) and [vcpkg](https://github.com/microsoft/vcpkg.git), such as installs the last one. Afer, it installs [arpack-ng](https://github.com/opencollab/arpack-ng.git). It creates environment variables for **GIRAFFE** execution. All variables are created in the user's profile and are based in the folder where Giraffe is located on your computer.
 
   4. After `install_dependencies.bat` finishes, manually add the following entries to the **user** environment variable `Path`: `%GIRAFFE_PATH%` and `%MKL_PATH%`.  This can be done, for example, using the procedure described [here](https://www.java.com/en/download/help/path.html). PS: If you want to add these paths to the **system** version of `Path`, you have to copy the variables into the system scope too.
+
+![image](https://github.com/user-attachments/assets/ec21dd45-866a-4f83-9d75-9b336c3e269f)
   
   5. The last step is to run `build.bat`.
 
