@@ -1,5 +1,5 @@
 #include "ContactParticleBody.h"
-#include <direct.h>
+#include "Platform.h"
 
 //#include "CollisionDetection.h"
 #include "SSContactData.h"

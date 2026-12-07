@@ -1,5 +1,5 @@
 #include "ConcomitantSolution.h"
-#include <direct.h>
+#include "Platform.h"
 
 #include "Modal.h"
 

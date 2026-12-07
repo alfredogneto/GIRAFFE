@@ -1,5 +1,5 @@
 #include "SECylinder.h"
-
+#include "Platform.h"
 #include "BoundingCylinder.h"
 #include "MatrixFloat.h"
 #include "Node.h"

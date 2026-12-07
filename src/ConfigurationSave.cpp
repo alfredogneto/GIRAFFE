@@ -1,6 +1,6 @@
 #include "ConfigurationSave.h"
 
-#include <direct.h>
+#include "Platform.h"
 
 #include "Node.h"
 #include "Boundary.h"

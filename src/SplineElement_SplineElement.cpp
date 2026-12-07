@@ -1,5 +1,5 @@
 #include "SplineElement_SplineElement.h"
-
+#include "Platform.h"
 #include "SplineElement.h"
 #include "Dynamic.h"
 #include "Spline.h"

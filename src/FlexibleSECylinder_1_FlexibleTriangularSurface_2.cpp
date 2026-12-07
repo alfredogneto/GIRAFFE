@@ -1,5 +1,5 @@
 #include "FlexibleSECylinder_1_FlexibleTriangularSurface_2.h"
-
+#include "Platform.h"
 #include "FlexibleSECylinder_1.h"
 #include "FlexibleTriangularSurface_2.h"
 #include "Dynamic.h"

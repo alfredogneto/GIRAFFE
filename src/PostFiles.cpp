@@ -1,6 +1,6 @@
 #include "PostFiles.h"
 #include"Database.h"
-#include <direct.h>
+#include "Platform.h"
 #include <sys/types.h>
 #include <sys/stat.h>
 

@@ -1,5 +1,4 @@
 #include "GeneralPLR.h"
-#include <direct.h>
 
 #include "Dynamic.h"
 #include "Matrix.h"

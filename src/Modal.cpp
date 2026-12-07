@@ -1,5 +1,5 @@
 #include "Modal.h"
-#include <direct.h>
+#include "Platform.h"
 #include <chrono>
 #include <iostream>
 

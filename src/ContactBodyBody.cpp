@@ -1,7 +1,7 @@
 #include "ContactBodyBody.h"
 #include <cfloat>
 
-#include <direct.h>
+#include "Platform.h"
 
 //#include "CollisionDetection.h"
 #include "SSContactData.h"

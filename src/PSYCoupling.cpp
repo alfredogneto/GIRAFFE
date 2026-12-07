@@ -1,6 +1,6 @@
 #include "PSYCoupling.h"
 #include <iostream>
-
+#include "Platform.h"
 #include "Matrix.h"
 #include "Displacement.h"
 #include "Constraint.h"
@@ -134,7 +134,13 @@ void PSYCoupling::CoupleByFile()
 {
 	WritePSYFile();
 	cout << "Running PSY - coupling by file..." << "\n";
-	_spawnl(P_WAIT, "PSY.exe", "1", NULL);
+
+	#ifdef _WIN32
+		RunProgramAndWait("PSY.exe", "1");
+	#else
+		RunProgramAndWait("./PSY", "1");
+	#endif
+	//_spawnl(P_WAIT, "PSY.exe", "1", NULL);
 	ReadPSYFile();
 }
 

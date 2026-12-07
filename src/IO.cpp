@@ -1,7 +1,7 @@
 #include "IO.h"
 #include <string.h>
 
-#include <direct.h>
+#include "Platform.h"
 #define PI 3.1415926535897932384626433832795
 
 #include "Node.h"

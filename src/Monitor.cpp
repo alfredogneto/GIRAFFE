@@ -1,5 +1,5 @@
 #include "Monitor.h"
-#include <direct.h>
+#include "Platform.h"
 
 #include "Node.h"
 #include "Element.h"

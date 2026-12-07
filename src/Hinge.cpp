@@ -1,5 +1,5 @@
 #include "Hinge.h"
-
+#include "Platform.h"
 #include "InitialCondition.h"
 #include "Node.h"
 #include "CoordinateSystem.h"

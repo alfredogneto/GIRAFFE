@@ -1,5 +1,5 @@
 #include "SplineElementPair.h"
-#include <direct.h>
+#include "Platform.h"
 
 #include "SPContactData.h"
 #include "Surface.h"

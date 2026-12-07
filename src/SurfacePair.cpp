@@ -1,5 +1,5 @@
 #include "SurfacePair.h"
-#include <direct.h>
+#include "Platform.h"
 
 #include "SSContactData.h"
 #include "Surface.h"

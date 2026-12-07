@@ -1,5 +1,5 @@
 #include "FlexibleSECylinder_1_FlexibleSECylinder_1.h"
-
+#include "Platform.h"
 #include "FlexibleSECylinder_1.h"
 #include "Dynamic.h"
 #include "CoordinateSystem.h"
