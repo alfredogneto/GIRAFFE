@@ -264,12 +264,14 @@ Database::Database()
 	super_nodes = NULL;
 	body_geometries = NULL;
 	geometries = NULL;
+	splines = NULL;
 
 	bem = NULL;
 	gcs = NULL;
 	config_save = NULL;
 	concomitant_solution = NULL;
 	psy_coupling = NULL;
+
 
 	//Objetos que sempre existem no Database
 	conv_criteria = new ConvergenceCriteria();
@@ -297,7 +299,7 @@ Database::Database()
 	solver_options_exist = true;
 	analytical_surfaces_exist = false;
 	surfaces_exist = false;
-	splines = false;
+	
 	line_regions_exist = false;
 	surface_regions_exist = false;
 	contacts_exist = false;

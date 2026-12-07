@@ -1,5 +1,6 @@
 #include "Orthotropic.h"
 #include <string>
+#include <cstring>
 
 Orthotropic::Orthotropic()
 {

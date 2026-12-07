@@ -1,4 +1,5 @@
 #include "FlexibleTriangularFace_FlexibleTriangularFace.h"
+#include <cfloat>
 #include "Platform.h"
 #include "SSContactData.h"
 #include "ExecutionData.h"

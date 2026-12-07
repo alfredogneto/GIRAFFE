@@ -1,4 +1,5 @@
 #include "Polyhedron.h"
+#include <cfloat>
 
 #include "BoundingSphere.h"
 #include "CADData.h"

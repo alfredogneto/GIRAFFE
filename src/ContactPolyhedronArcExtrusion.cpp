@@ -1,5 +1,5 @@
 #include "ContactPolyhedronArcExtrusion.h"
-
+#include <cfloat>
 #include "Polyhedron.h"
 #include "STLSurface.h"
 #include "TriangularFace.h"

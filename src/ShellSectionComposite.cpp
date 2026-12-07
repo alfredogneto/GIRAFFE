@@ -1,5 +1,6 @@
 #include "ShellSectionComposite.h"
 #include <string>
+#include <cstring>
 
 ShellSectionComposite::ShellSectionComposite()
 {

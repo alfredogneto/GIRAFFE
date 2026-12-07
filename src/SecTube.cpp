@@ -1,5 +1,6 @@
 #include "SecTube.h"
 #include <string>
+#include <cstring>
 
 #include "SolidSection.h"
 

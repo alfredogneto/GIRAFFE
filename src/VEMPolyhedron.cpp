@@ -1,5 +1,5 @@
 #include "VEMPolyhedron.h"
-
+#include <cfloat>
 #include "Matrix.h"
 #include "MatrixFloat.h"
 #include "BoundingSphere.h"

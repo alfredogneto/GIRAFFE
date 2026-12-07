@@ -1,5 +1,6 @@
 #include "AerodynamicData.h"
 #include <string>
+#include <cstring>
 #include "Table.h"
 
 AerodynamicData::AerodynamicData()

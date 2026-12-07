@@ -1,5 +1,6 @@
 #include "Table.h"
 #include <string>
+#include <cstring>
 
 Table::Table()
 {

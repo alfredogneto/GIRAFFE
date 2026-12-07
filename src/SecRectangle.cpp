@@ -1,5 +1,6 @@
 #include "SecRectangle.h"
 #include <string>
+#include <cstring>
 
 #include "SolidSection.h"
 #define PI 3.1415926535897932384626433832795

@@ -1,5 +1,7 @@
 #include "PipeSection.h"
 #include <string>
+#include <cstring>
+#include <cmath>
 
 #include "SolidSection.h"
 

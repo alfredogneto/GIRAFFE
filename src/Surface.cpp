@@ -1,5 +1,6 @@
 #include "Surface.h"
 #include <string>
+#include <cstring>
 
 #include "Matrix.h"
 #include "NSContactData.h"

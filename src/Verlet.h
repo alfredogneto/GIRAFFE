@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdio>
 #include <vector>
 #include <array>
 using namespace std;

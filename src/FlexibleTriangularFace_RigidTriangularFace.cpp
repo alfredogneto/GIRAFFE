@@ -1,5 +1,5 @@
 #include "FlexibleTriangularFace_RigidTriangularFace.h"
-
+#include <cfloat>
 #include "VEMPolyhedron.h"
 #include "STLSurface.h"
 #include "TriangularFace.h"

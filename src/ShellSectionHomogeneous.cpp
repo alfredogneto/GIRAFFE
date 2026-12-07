@@ -1,5 +1,6 @@
 #include "ShellSectionHomogeneous.h"
 #include <string>
+#include <cstring>
 
 ShellSectionHomogeneous::ShellSectionHomogeneous()
 {

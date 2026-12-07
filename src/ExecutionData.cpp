@@ -1,5 +1,6 @@
 #include "ExecutionData.h"
 #include <string>
+#include <cstring>
 
 ExecutionData::ExecutionData()
 {

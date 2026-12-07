@@ -1,6 +1,6 @@
 #include "ElasticPlasticIsoHardening.h"
 #include <string>
-
+#include <cstring>
 
 ElasticPlasticIsoHardening::ElasticPlasticIsoHardening()
 {

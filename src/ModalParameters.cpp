@@ -1,5 +1,6 @@
 #include "ModalParameters.h"
 #include <string>
+#include <cstring>
 
 ModalParameters::ModalParameters()
 {

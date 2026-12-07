@@ -1,5 +1,6 @@
 #include "Hooke.h"
 #include <string>
+#include <cstring>
 
 Hooke::Hooke()
 {

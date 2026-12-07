@@ -1,5 +1,6 @@
 #include "LineRegion.h"
 #include <string>
+#include <cstring>
 
 LineRegion::LineRegion()
 {

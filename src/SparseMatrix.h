@@ -1,5 +1,5 @@
 #pragma once
-#include "Eigen\SparseCore"
+#include <Eigen/SparseCore>
 
 class Matrix;
 
@@ -8,7 +8,7 @@ class SparseMatrix
 public:
 	SparseMatrix();												//Construtor padrão
 	SparseMatrix(int rows, int cols, int non_null_estimative);	//Construtor parametrico
-	SparseMatrix(SparseMatrix &copied);							//Construtor de cópia
+	SparseMatrix(const SparseMatrix &copied);							//Construtor de cópia
 	~SparseMatrix();
 	void Clear();												//Zera coeficientes da matriz
 	void setValue(int i, int j, double v);						//Seta na posição (i,j) da matriz quadrada o valor v

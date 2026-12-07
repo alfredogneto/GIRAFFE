@@ -1,5 +1,6 @@
 #include "SecGeneral.h"
 #include <string>
+#include <cstring>
 
 #include "SolidSection.h"
 #include "SectionDetails.h"

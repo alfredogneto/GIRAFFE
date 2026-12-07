@@ -1,5 +1,6 @@
 #include "SurfaceRegion.h"
 #include <string>
+#include <cstring>
 
 SurfaceRegion::SurfaceRegion()
 {

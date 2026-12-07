@@ -12,7 +12,7 @@
 
 //#define EIGEN_USE_MKL_ALL
 //#include "Eigen\PardisoSupport"
-#include "Eigen\SparseLU"
+#include <Eigen/SparseLU>
 
 //Variaveis globais
 extern
@@ -37,7 +37,7 @@ SparseMatrix::SparseMatrix(int e_rows,int e_cols, int e_non_null_estimative)
 	tripletList.reserve(2*e_non_null_estimative);		//pre-aloca o triplet list
 	mounted = false;
 }
-SparseMatrix::SparseMatrix(SparseMatrix &copied)
+SparseMatrix::SparseMatrix(const SparseMatrix &copied)
 {
 	this->rows = copied.rows;
 	this->cols = copied.cols;
@@ -349,7 +349,10 @@ Matrix sparseeigen(SparseMatrix &K, SparseMatrix &M, Matrix &z, int n_e, bool ei
 	}
 		
 
-	SparseMatrix C = K + ((-sigma)*M);
+	//SparseMatrix C = K + ((-sigma)*M);
+
+	SparseMatrix sigmaM = (-sigma) * M;
+	SparseMatrix C = K + sigmaM;
 	
 	Matrix temp1(n);
 	Matrix Awd(n);

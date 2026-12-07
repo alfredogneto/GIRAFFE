@@ -1,6 +1,7 @@
 #include "CoordinateSystem.h"
 
 #include <string>
+#include <cstring>
 
 #include "Matrix.h"
 

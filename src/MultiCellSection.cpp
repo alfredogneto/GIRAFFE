@@ -1,5 +1,6 @@
 #include "MultiCellSection.h"
 #include <string>
+#include <cstring>
 
 MultiCellSection::MultiCellSection()
 {

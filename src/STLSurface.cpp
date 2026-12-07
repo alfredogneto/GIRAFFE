@@ -1,5 +1,5 @@
 #include "STLSurface.h"
-#include <Eigen/dense>
+#include <Eigen/Dense>
 
 #include "MatrixFloat.h"
 #include "TriangularFace.h"
