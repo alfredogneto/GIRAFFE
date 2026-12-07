@@ -1129,7 +1129,8 @@ bool SplineElementPair::FindMinimumSolution(SPContactData* c_data, Matrix* solut
 
 		//////////////////////////UPDATING SOLUTION////////////////////////////////
 		//Calculo de rhok
-		actual_reduction = ObjectivePhase1(xk) - ObjectivePhase1(xk + pk);
+		Matrix x_trial = xk + pk;
+		actual_reduction = ObjectivePhase1(xk) - ObjectivePhase1(x_trial);
 		predicted_reduction = -(transp(Gra) * pk + 0.5 * transp(pk) * Hes * pk)(0, 0);
 		rhok = actual_reduction / predicted_reduction;
 
@@ -1328,7 +1329,8 @@ bool SplineElementPair::FindMinimumSolutionDegenerated(SPContactData* c_data, Ma
 
 		//////////////////////////UPDATING SOLUTION////////////////////////////////
 		//Calculo de rhok
-		double actual_reduction = ObjectivePhase1(xk) - ObjectivePhase1(xk + (*P_0) * pk);
+		Matrix x_trial = xk + (*P_0) * pk;
+		double actual_reduction = ObjectivePhase1(xk) - ObjectivePhase1(x_trial);
 		double predicted_reduction = -(transp(deg_Gra) * pk + 0.5 * transp(pk) * deg_Hes * pk)(0, 0);
 		rhok = actual_reduction / predicted_reduction;
 

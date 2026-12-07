@@ -74,7 +74,7 @@ public:
 	void WriteMonitorUserDef(FILE *f, bool first_record, double time, const UserDefMonitorParams& params);
 	void SaveConfiguration();
 	void ZeroIC();
-	Matrix InvXi(Matrix& alpha);
+	Matrix InvXi(const Matrix& alpha);
 
 
 	int nGL;	//Numero de graus de liberdade presentes no n�

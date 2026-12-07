@@ -1,4 +1,5 @@
 #include "ContactBodyBody.h"
+#include <cfloat>
 
 #include <direct.h>
 
@@ -984,7 +985,8 @@ bool ContactBodyBody::FindMinimumSolution(SSContactData* c_data, Matrix* solutio
 
 		//////////////////////////UPDATING SOLUTION////////////////////////////////
 		//Calculo de rhok
-		actual_reduction = ObjectivePhase1(xk) - ObjectivePhase1(xk + pk);
+		Matrix x_trial = xk + pk;
+		actual_reduction = ObjectivePhase1(xk) - ObjectivePhase1(x_trial);
 		predicted_reduction = -(transp(Gra)*pk + 0.5*transp(pk)*Hes*pk)(0, 0);
 		rhok = actual_reduction / predicted_reduction;
 
@@ -1196,7 +1198,8 @@ bool ContactBodyBody::FindSaddleSolution(SSContactData* c_data, Matrix* solution
 		c = 'N';
 		//////////////////////////UPDATING SOLUTION////////////////////////////////
 		//Calculo de rhok
-		actual_change = ObjectivePhase1(xk) - ObjectivePhase1(xk + pk);
+		Matrix x_trial = xk + pk;
+		actual_change = ObjectivePhase1(xk) - ObjectivePhase1(x_trial);
 		predicted_change = -(transp(Gra)*(pk)+0.5*transp(pk)*Hes*(pk))(0, 0);
 		rhok = actual_change / predicted_change;
 
@@ -1392,7 +1395,8 @@ bool ContactBodyBody::FindMinimumSolutionDegenerated(SSContactData* c_data, Matr
 
 		//////////////////////////UPDATING SOLUTION////////////////////////////////
 		//Calculo de rhok
-		double actual_reduction = ObjectivePhase1(xk) - ObjectivePhase1(xk + (*P_0)*pk);
+		Matrix x_trial = xk + (*P_0) * pk;
+		double actual_reduction = ObjectivePhase1(xk) - ObjectivePhase1(x_trial);
 		double predicted_reduction = -(transp(deg_Gra)*pk + 0.5*transp(pk)*deg_Hes*pk)(0, 0);
 		rhok = actual_reduction / predicted_reduction;
 
@@ -1583,7 +1587,8 @@ bool ContactBodyBody::FindMinimumGapDegenerated(SSContactData* c_data, Matrix* P
 		}
 		//////////////////////////UPDATING SOLUTION////////////////////////////////
 		//Calculo de rhok
-		actual_reduction = Gap(xk, fixed_normals, nA, nB) - Gap(xk + (*P_0)*pk, fixed_normals, nA, nB);
+		Matrix x_trial = xk + (*P_0) * pk;
+		actual_reduction = Gap(xk, fixed_normals, nA, nB) - Gap(x_trial, fixed_normals, nA, nB);
 		predicted_reduction = -(transp(deg_Gra)*pk + 0.5*transp(pk)*deg_Hes*pk)(0, 0);
 		rhok = actual_reduction / predicted_reduction;
 
@@ -1830,7 +1835,8 @@ bool ContactBodyBody::FindSaddleSolutionDegenerated(SSContactData* c_data, Matri
 		c = 'N';
 		//////////////////////////UPDATING SOLUTION////////////////////////////////
 		//Calculo de rhok
-		double actual_change = ObjectivePhase1(xk) - ObjectivePhase1(xk + pk);
+		Matrix x_trial = xk + pk;
+		double actual_change = ObjectivePhase1(xk) - ObjectivePhase1(x_trial);
 		double predicted_change = -(transp(Gra)*(pk)+0.5*transp(pk)*Hes*(pk))(0, 0);
 		rhok = actual_change / predicted_change;
 

@@ -541,7 +541,7 @@ void Node::SaveConfiguration()
 	*copy_omega = *omega;
 }
 
-Matrix Node::InvXi(Matrix& alpha)
+Matrix Node::InvXi(const Matrix& alpha)
 {
 	double v[50];
 	Matrix invXi(3, 3);

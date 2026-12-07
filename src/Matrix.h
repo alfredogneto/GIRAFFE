@@ -13,12 +13,12 @@ public:
 	~Matrix(void);													//Destrutor Padrão
 
 	//Gets and Sets
-	long getLines();												//Retorna o numero de linhas da matriz
-	long getColumns();												//Retorna o numero de colunas da matriz 
+	long getLines() const;												//Retorna o numero de linhas da matriz
+	long getColumns() const;												//Retorna o numero de colunas da matriz 
 
 	void setLines(long value);										//Define o numero de linhas da matriz 
 	void setColumns(long value);									//Define o numero de colunas da matriz 
-	double* getMatrix();											//Retorna o endereço de uma matriz
+	double* getMatrix() const;											//Retorna o endereço de uma matriz
 	
 	//General Functions
 	void print();													//Imprime a matriz no console
@@ -28,10 +28,10 @@ public:
 	void clear();													//Zera a matriz, mantando as dimensões atuais
 
 	//Operators
-	void MatrixToPtr(double** ptr, int order);						//Salva ponteiro double** em ptr
+	void MatrixToPtr(double** ptr, int order) const;						//Salva ponteiro double** em ptr
 	void PtrToMatrix(double** ptr, int order);						//Salva na matrix o conteudo do double**
 	void PtrToMatrix(double** ptr, int lines, int columns);			//Salva na matrix o conteudo do double**
-	double &operator() (long line, long column);					//Retorno do valor na posição especificada
+	double &operator() (long line, long column) const;					//Retorno do valor na posição especificada
 	Matrix &operator = (Matrix const &matrix1);						//Operador de Atribuição
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -42,29 +42,29 @@ public:
 	bool	 m_lines_deleted;										//Flag que indica se as linhas foram desalocadas				
 };
 
-Matrix operator + (Matrix &matrix1, Matrix &matrix2);				//Operador Soma
-Matrix operator - (Matrix &matrix1, Matrix &matrix2);				//Operador Subtração
-Matrix operator * (Matrix &matrix1, Matrix &matrix2);				//Operador Multiplicacao de matrizes
-Matrix operator * (double escalar, Matrix &matrix1);				//Operador Multiplicacao por escalar
-Matrix operator * (Matrix &matrix1, double escalar);				//Operador Multiplicacao por escalar
-bool operator == (Matrix &matrix1, Matrix &matrix2);				//Verificação de igualdade
-bool operator != (Matrix &matrix1, Matrix &matrix2);				//Verificação de inegualdade
-double dot(Matrix &matrix1, Matrix &matrix2);						//Produto escalar entre dois vetores
-Matrix cross(Matrix &matrix1, Matrix &matrix2);						//Operador produto vetorial entre duas matrizes
-Matrix dyadic(Matrix &matrix1, Matrix &matrix2);					//Operador produto vetorial entre duas matrizes
-Matrix skew(Matrix &matrix1);										//Operador skew de um vetor
-Matrix axial(Matrix &matrix1);										//Operador axial de um vetor
-Matrix fullsystem(Matrix &A, Matrix &b, int *flag_error);			//Resolve o sistema linear da forma Ax=b
-double norm(Matrix &matrix1);										//Retorna a norma de um vetor
-double norm4(Matrix &matrix1);										//Retorna a norma de um vetor considerando somente os 4 primeiros graus de liberdade
-Matrix transp(Matrix &matrix1);										//Retorna a transposta de uma matriz
+Matrix operator + (const Matrix &matrix1, const Matrix &matrix2);				//Operador Soma
+Matrix operator - (const Matrix &matrix1, const Matrix &matrix2);				//Operador Subtração
+Matrix operator * (const Matrix &matrix1, const Matrix &matrix2);				//Operador Multiplicacao de matrizes
+Matrix operator * (double escalar, const Matrix &matrix1);				//Operador Multiplicacao por escalar
+Matrix operator * (const Matrix &matrix1, double escalar);				//Operador Multiplicacao por escalar
+bool operator == (const Matrix &matrix1, const Matrix &matrix2);				//Verificação de igualdade
+bool operator != (const Matrix &matrix1, const Matrix &matrix2);				//Verificação de inegualdade
+double dot(const Matrix &matrix1, const Matrix &matrix2);						//Produto escalar entre dois vetores
+Matrix cross(const Matrix &matrix1, const Matrix &matrix2);						//Operador produto vetorial entre duas matrizes
+Matrix dyadic(const Matrix &matrix1, const Matrix &matrix2);					//Operador produto vetorial entre duas matrizes
+Matrix skew(const Matrix &matrix1);										//Operador skew de um vetor
+Matrix axial(const Matrix &matrix1);										//Operador axial de um vetor
+Matrix fullsystem(const Matrix &A, const Matrix &b, int *flag_error);			//Resolve o sistema linear da forma Ax=b
+double norm(const Matrix &matrix1);										//Retorna a norma de um vetor
+double norm4(const Matrix &matrix1);										//Retorna a norma de um vetor considerando somente os 4 primeiros graus de liberdade
+Matrix transp(const Matrix &matrix1);										//Retorna a transposta de uma matriz
 void zeros(Matrix* matrix1);										//Zera a matriz
-Matrix invert2x2(Matrix &matrix);									//Inverte uma matriz 2x2
-Matrix invert3x3(Matrix &matrix);									//Inverte uma matriz 3x3
-Matrix invert4x4(Matrix &matrix);									//Inverte uma matriz 4x4
-Matrix invert5x5(Matrix &matrix);									//Inverte uma matriz 5x5
-Matrix invert6x6(Matrix &matrix);									//Inverte uma matriz 6x6	
-Matrix invert(Matrix &matrix);										//Inverte uma matriz de 2x2 a 6x6 escolhendo automaticamente a função correta
+Matrix invert2x2(const Matrix &matrix);									//Inverte uma matriz 2x2
+Matrix invert3x3(const Matrix &matrix);									//Inverte uma matriz 3x3
+Matrix invert4x4(const Matrix &matrix);									//Inverte uma matriz 4x4
+Matrix invert5x5(const Matrix &matrix);									//Inverte uma matriz 5x5
+Matrix invert6x6(const Matrix &matrix);									//Inverte uma matriz 6x6	
+Matrix invert(const Matrix &matrix);										//Inverte uma matriz de 2x2 a 6x6 escolhendo automaticamente a função correta
 
 int fulleigen1(Matrix &A, Matrix &P, Matrix &D, double abstol);		//Calcula os autovalores e autovetores de uma matriz simetrica
 int fulleigen2(Matrix &A, Matrix &P, Matrix &D);					//Calcula os autovalores e autovetores de uma matriz simetrica
@@ -81,5 +81,5 @@ double Power(double a, double b);
 double Power(Matrix a, double b);
 double Sin(double a);
 double Cos(double a);
-Matrix Dot(Matrix &matrix1, Matrix &matrix2);						//Produto de matrizes
-double operator + (double a, Matrix &matrix2);						//Operador Soma de matriz com um elemento e um vetor
+Matrix Dot(const Matrix &matrix1, const Matrix &matrix2);						//Produto de matrizes
+double operator + (double a, const Matrix &matrix2);						//Operador Soma de matriz com um elemento e um vetor

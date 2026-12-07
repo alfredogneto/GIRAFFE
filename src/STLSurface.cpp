@@ -349,7 +349,7 @@ bool  STLSurface::ReadCADFile()
 	return true;
 }
 
-void STLSurface::WriteVTK_XMLRender(FILE *f, Matrix& pos, Matrix& rot, int number, int matID)
+void STLSurface::WriteVTK_XMLRender(FILE *f, const Matrix& pos, const Matrix& rot, int number, int matID)
 {
 	std::vector<int> vint;
 	int c2 = 0, c3 = 0, k = 3, j = 0, c4 = 0;

@@ -65,12 +65,12 @@ MatrixFloat::~MatrixFloat(void)
 }
 
 //Retorna o numero de linhas da matriz
-long MatrixFloat::getLines()
+long MatrixFloat::getLines() const
 {
 	return this->m_lines;
 }
 //Retorna o numero de colunas da matriz 
-long MatrixFloat::getColumns()
+long MatrixFloat::getColumns() const
 {
 	return this->m_columns;
 }
@@ -165,7 +165,7 @@ void MatrixFloat::clear()
 }
 
 //Operador Soma
-MatrixFloat operator + (MatrixFloat &matrix1, MatrixFloat &matrix2)
+MatrixFloat operator + (const MatrixFloat &matrix1, const MatrixFloat &matrix2)
 {
 	//Verifica se as dimensões das matrizes são compativeis
 	if((matrix1.getLines() != matrix2.getLines()) || (matrix1.getColumns() != matrix2.getColumns()))
@@ -190,7 +190,7 @@ MatrixFloat operator + (MatrixFloat &matrix1, MatrixFloat &matrix2)
 	}
 }
 //Operador Soma
-MatrixFloat operator + (Matrix &matrix1, MatrixFloat &matrix2)			
+MatrixFloat operator + (const Matrix &matrix1, const MatrixFloat &matrix2)
 {
 	//Verifica se as dimensões das matrizes são compativeis
 	if ((matrix1.getLines() != matrix2.getLines()) || (matrix1.getColumns() != matrix2.getColumns()))
@@ -216,7 +216,7 @@ MatrixFloat operator + (Matrix &matrix1, MatrixFloat &matrix2)
 }
 
 //Operador Subtração
-MatrixFloat operator - (MatrixFloat &matrix1, MatrixFloat &matrix2)
+MatrixFloat operator - (const MatrixFloat &matrix1, const MatrixFloat &matrix2)
 {
 	//Verifica se as dimensões das matrizes são compativeis
 	if((matrix1.getLines() != matrix2.getLines()) || (matrix1.getColumns() != matrix2.getColumns()))
@@ -241,7 +241,7 @@ MatrixFloat operator - (MatrixFloat &matrix1, MatrixFloat &matrix2)
 	}
 }
 //Operador Multiplicacao de matrizes
-MatrixFloat operator * (MatrixFloat &matrix1, MatrixFloat &matrix2)
+MatrixFloat operator * (const MatrixFloat &matrix1, const MatrixFloat &matrix2)
 {
 	//Verificação da possibilidade de multiplicação
 	if (matrix1.m_columns != matrix2.m_lines)
@@ -276,7 +276,7 @@ MatrixFloat operator * (MatrixFloat &matrix1, MatrixFloat &matrix2)
 }
 
 //Operador Multiplicacao de matrizes
-MatrixFloat operator * (Matrix &matrix1, MatrixFloat &matrix2)
+MatrixFloat operator * (const Matrix &matrix1, const MatrixFloat &matrix2)
 {
 	//Verificação da possibilidade de multiplicação
 	if (matrix1.m_columns != matrix2.m_lines)
@@ -316,7 +316,7 @@ MatrixFloat operator * (Matrix &matrix1, MatrixFloat &matrix2)
 }
 
 //Operador Multiplicacao por escalar
-MatrixFloat operator * (float escalar, MatrixFloat &matrix1)
+MatrixFloat operator * (float escalar, const MatrixFloat &matrix1)
 {
 	//Cria uma matriz de retorno
 	MatrixFloat return_matrix(matrix1.getLines(),matrix1.getColumns());
@@ -331,13 +331,13 @@ MatrixFloat operator * (float escalar, MatrixFloat &matrix1)
 	
 }
 //Operador Multiplicacao por escalar
-MatrixFloat operator * (MatrixFloat &matrix1, float escalar)
+MatrixFloat operator * (const MatrixFloat &matrix1, float escalar)
 {
 	//Retorna a função anterior, ja que esta operação e comutativa
 	return escalar*matrix1;
 }
 //Verificação de igualdade
-bool operator == (MatrixFloat &matrix1, MatrixFloat &matrix2)
+bool operator == (const MatrixFloat &matrix1, const MatrixFloat &matrix2)
 {
 	//Verifica a igualdade de dimensões
 	if((matrix1.getLines() != matrix2.getLines()) || (matrix1.getColumns() != matrix2.getColumns()))
@@ -352,7 +352,7 @@ bool operator == (MatrixFloat &matrix1, MatrixFloat &matrix2)
 	}
 }
 //Verificação de inegualdade
-bool operator != (MatrixFloat &matrix1, MatrixFloat &matrix2)
+bool operator != (const MatrixFloat &matrix1, const MatrixFloat &matrix2)
 {
 	return !(matrix1 == matrix2);
 }
@@ -405,7 +405,7 @@ MatrixFloat &MatrixFloat::operator = (Matrix const &matrix1)
 }
 
 //Retorno do valor na posição especificada
-float &MatrixFloat::operator() (long line, long column)
+float &MatrixFloat::operator() (long line, long column) const
 {
 	//Verifica se a posição e valida
 	if(line > this->m_lines-1 || column > this->m_columns-1 || line < 0 || column < 0)
@@ -420,7 +420,7 @@ float &MatrixFloat::operator() (long line, long column)
 		return this->m_matrix[line + column*m_lines];
 }
 //Operador produto escalar entre dois vetores
-float dot(MatrixFloat &matrix1, MatrixFloat &matrix2)
+float dot(const MatrixFloat &matrix1, const MatrixFloat &matrix2)
 {
 	//Verificação da possibilidade do produto
 	if (matrix1.m_lines != matrix2.m_lines)
@@ -438,7 +438,7 @@ float dot(MatrixFloat &matrix1, MatrixFloat &matrix2)
 }
 
 //Operador produto escalar entre dois vetores
-double dot(MatrixFloat &matrix1, Matrix &matrix2)
+double dot(const MatrixFloat &matrix1, const Matrix &matrix2)
 {
 	//Verificação da possibilidade do produto
 	if (matrix1.m_lines != matrix2.m_lines)
@@ -456,7 +456,7 @@ double dot(MatrixFloat &matrix1, Matrix &matrix2)
 }
 
 //Operador produto vetorial entre dois vetores
-MatrixFloat cross(MatrixFloat &matrix1, MatrixFloat &matrix2)
+MatrixFloat cross(const MatrixFloat &matrix1, const MatrixFloat &matrix2)
 {
 	//Verificação da possibilidade do produto
 	if (matrix1.m_columns != 1 || matrix2.m_columns != 1 || matrix1.m_lines != 3 || matrix2.m_lines != 3)
@@ -476,7 +476,7 @@ MatrixFloat cross(MatrixFloat &matrix1, MatrixFloat &matrix2)
 
 
 //Operador produto tensorial entre dois vetores
-MatrixFloat dyadic(MatrixFloat &matrix1, MatrixFloat &matrix2)
+MatrixFloat dyadic(const MatrixFloat &matrix1, const MatrixFloat &matrix2)
 {
 	//Verificação da possibilidade do produto
 	if (matrix1.m_columns != 1 || matrix2.m_columns != 1 || matrix1.m_lines != matrix2.m_lines)
@@ -495,7 +495,7 @@ MatrixFloat dyadic(MatrixFloat &matrix1, MatrixFloat &matrix2)
 	}
 }
 //Operador skew de um vetor
-MatrixFloat skew(MatrixFloat &matrix1)
+MatrixFloat skew(const MatrixFloat &matrix1)
 {
 	//Verificação da possibilidade do produto
 	if (matrix1.m_columns != 1 || matrix1.m_lines != 3)
@@ -517,7 +517,7 @@ MatrixFloat skew(MatrixFloat &matrix1)
 	}
 }
 //Operador axial de um vetor
-MatrixFloat axial(MatrixFloat &matrix1)
+MatrixFloat axial(const MatrixFloat &matrix1)
 {
 	//Verificação da possibilidade do produto
 	if (matrix1.m_columns != 3 || matrix1.m_lines != 3)
@@ -536,13 +536,13 @@ MatrixFloat axial(MatrixFloat &matrix1)
 }
 
 //Retorna o endereço de uma matriz
-float* MatrixFloat::getMatrix()
+float* MatrixFloat::getMatrix() const
 {
 	return m_matrix;
 }
 
 //Retorna a norma de um vetor
-float norm(MatrixFloat &matrix1)
+float norm(const MatrixFloat &matrix1)
 {
 	if (matrix1.getColumns() != 1)
 		printf("Dimensao nao consistente para calculo da norma");
@@ -613,7 +613,7 @@ float norm(MatrixFloat &matrix1)
 }
 
 //Retorna a transposta de uma matriz
-MatrixFloat transp(MatrixFloat &matrix1)
+MatrixFloat transp(const MatrixFloat &matrix1)
 {
 	MatrixFloat answer(matrix1.getColumns(),matrix1.getLines());
 	for (int j=0;j<matrix1.getColumns();j++)

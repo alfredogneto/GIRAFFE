@@ -12,12 +12,12 @@ public:
 	~MatrixFloat(void);													//Destrutor Padrão
 
 	//Gets and Sets
-	long getLines();												//Retorna o numero de linhas da matriz
-	long getColumns();												//Retorna o numero de colunas da matriz 
+	long getLines() const;												//Retorna o numero de linhas da matriz
+	long getColumns() const;												//Retorna o numero de colunas da matriz 
 
 	void setLines(long value);										//Define o numero de linhas da matriz 
 	void setColumns(long value);									//Define o numero de colunas da matriz 
-	float* getMatrix();												//Retorna o endereço de uma matriz
+	float* getMatrix() const;												//Retorna o endereço de uma matriz
 	
 	//General Functions
 	void print();													//Imprime a matriz no console
@@ -27,7 +27,7 @@ public:
 	void clear();													//Zera a matriz, mantando as dimensões atuais
 
 	
-	float &operator() (long line, long column);						//Retorno do valor na posição especificada
+	float &operator() (long line, long column) const;						//Retorno do valor na posição especificada
 	MatrixFloat &operator = (MatrixFloat const &matrix1);			//Operador de Atribuição
 	MatrixFloat &operator = (Matrix const &matrix1);				//Operador de Atribuição 2
 
@@ -39,22 +39,22 @@ public:
 	bool	 m_lines_deleted;										//Flag que indica se as linhas foram desalocadas				
 };
 
-MatrixFloat operator + (MatrixFloat &matrix1, MatrixFloat &matrix2);				//Operador Soma
-MatrixFloat operator + (Matrix &matrix1, MatrixFloat &matrix2);						//Operador Soma
-MatrixFloat operator - (MatrixFloat &matrix1, MatrixFloat &matrix2);				//Operador Subtração
-MatrixFloat operator * (MatrixFloat &matrix1, MatrixFloat &matrix2);				//Operador Multiplicacao de matrizes
-MatrixFloat operator * (Matrix &matrix1, MatrixFloat &matrix2);				//Operador Multiplicacao de matrizes
-MatrixFloat operator * (float escalar, MatrixFloat &matrix1);				//Operador Multiplicacao por escalar
-MatrixFloat operator * (MatrixFloat &matrix1, float escalar);				//Operador Multiplicacao por escalar
-bool operator == (MatrixFloat &matrix1, MatrixFloat &matrix2);				//Verificação de igualdade
-bool operator != (MatrixFloat &matrix1, MatrixFloat &matrix2);				//Verificação de inegualdade
-float dot(MatrixFloat &matrix1, MatrixFloat &matrix2);						//Produto escalar entre dois vetores
-double dot(MatrixFloat &matrix1, Matrix &matrix2);							//Produto escalar entre dois vetores
-MatrixFloat cross(MatrixFloat &matrix1, MatrixFloat &matrix2);						//Operador produto vetorial entre duas matrizes
-MatrixFloat dyadic(MatrixFloat &matrix1, MatrixFloat &matrix2);					//Operador produto vetorial entre duas matrizes
-MatrixFloat skew(MatrixFloat &matrix1);										//Operador skew de um vetor
-MatrixFloat axial(MatrixFloat &matrix1);										//Operador axial de um vetor
+MatrixFloat operator + (const MatrixFloat &matrix1, const MatrixFloat &matrix2);				//Operador Soma
+MatrixFloat operator + (const Matrix &matrix1, const MatrixFloat &matrix2);						//Operador Soma
+MatrixFloat operator - (const MatrixFloat &matrix1, const MatrixFloat &matrix2);				//Operador Subtração
+MatrixFloat operator * (const MatrixFloat &matrix1, const MatrixFloat &matrix2);				//Operador Multiplicacao de matrizes
+MatrixFloat operator * (const Matrix &matrix1, const MatrixFloat &matrix2);				//Operador Multiplicacao de matrizes
+MatrixFloat operator * (float escalar, const MatrixFloat &matrix1);				//Operador Multiplicacao por escalar
+MatrixFloat operator * (const MatrixFloat &matrix1, float escalar);				//Operador Multiplicacao por escalar
+bool operator == (const MatrixFloat &matrix1, const MatrixFloat &matrix2);				//Verificação de igualdade
+bool operator != (const MatrixFloat &matrix1, const MatrixFloat &matrix2);				//Verificação de inegualdade
+float dot(const MatrixFloat &matrix1, const MatrixFloat &matrix2);						//Produto escalar entre dois vetores
+double dot(const MatrixFloat &matrix1, const Matrix &matrix2);							//Produto escalar entre dois vetores
+MatrixFloat cross(const MatrixFloat &matrix1, const MatrixFloat &matrix2);						//Operador produto vetorial entre duas matrizes
+MatrixFloat dyadic(const MatrixFloat &matrix1, const MatrixFloat &matrix2);					//Operador produto vetorial entre duas matrizes
+MatrixFloat skew(const MatrixFloat &matrix1);										//Operador skew de um vetor
+MatrixFloat axial(const MatrixFloat &matrix1);										//Operador axial de um vetor
 
-float norm(MatrixFloat &matrix1);										//Retorna a norma de um vetor
-MatrixFloat transp(MatrixFloat &matrix1);								//Retorna a transposta de uma matriz
+float norm(const MatrixFloat &matrix1);										//Retorna a norma de um vetor
+MatrixFloat transp(const MatrixFloat &matrix1);								//Retorna a transposta de uma matriz
 void zeros(MatrixFloat* matrix1);										//Zera a matriz

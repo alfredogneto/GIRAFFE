@@ -611,7 +611,7 @@ void NURBSSurface::NURBSDerivatives(double &uc, double &vc, Matrix** &Skl, int &
 	delete[] Skl1;
 }
 
-void NURBSSurface::WriteVTK_XMLRender(FILE *f, Matrix& pos, Matrix& rot, int number, int matID)
+void NURBSSurface::WriteVTK_XMLRender(FILE *f, const Matrix& pos, const Matrix& rot, int number, int matID)
 {
 	//vetores para escrita no formato binario - usando a função 'enconde'
 	std::vector<float> float_vector;

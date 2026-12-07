@@ -65,12 +65,12 @@ Matrix::~Matrix(void)
 }
 
 //Retorna o numero de linhas da matriz
-long Matrix::getLines()
+long Matrix::getLines() const
 {
 	return this->m_lines;
 }
 //Retorna o numero de colunas da matriz 
-long Matrix::getColumns()
+long Matrix::getColumns() const
 {
 	return this->m_columns;
 }
@@ -165,7 +165,7 @@ void Matrix::clear()
 }
 
 //Operador Soma
-Matrix operator + (Matrix &matrix1, Matrix &matrix2)
+Matrix operator + (const Matrix &matrix1, const Matrix &matrix2)
 {
 	//Verifica se as dimensões das matrizes são compativeis
 	if((matrix1.getLines() != matrix2.getLines()) || (matrix1.getColumns() != matrix2.getColumns()))
@@ -190,7 +190,7 @@ Matrix operator + (Matrix &matrix1, Matrix &matrix2)
 	}
 }
 //Operador Subtração
-Matrix operator - (Matrix &matrix1, Matrix &matrix2)
+Matrix operator - (const Matrix &matrix1, const Matrix &matrix2)
 {
 	//Verifica se as dimensões das matrizes são compativeis
 	if((matrix1.getLines() != matrix2.getLines()) || (matrix1.getColumns() != matrix2.getColumns()))
@@ -215,7 +215,7 @@ Matrix operator - (Matrix &matrix1, Matrix &matrix2)
 	}
 }
 //Operador Multiplicacao de matrizes
-Matrix operator * (Matrix &matrix1, Matrix &matrix2)
+Matrix operator * (const Matrix &matrix1, const Matrix &matrix2)
 {
 	//Verificação da possibilidade de multiplicação
 	if (matrix1.m_columns != matrix2.m_lines)
@@ -249,7 +249,7 @@ Matrix operator * (Matrix &matrix1, Matrix &matrix2)
 	}
 }
 //Operador Multiplicacao por escalar
-Matrix operator * (double escalar, Matrix &matrix1)
+Matrix operator * (double escalar, const Matrix &matrix1)
 {
 	//Cria uma matriz de retorno
 	Matrix return_matrix(matrix1.getLines(),matrix1.getColumns());
@@ -264,13 +264,13 @@ Matrix operator * (double escalar, Matrix &matrix1)
 	
 }
 //Operador Multiplicacao por escalar
-Matrix operator * (Matrix &matrix1, double escalar)
+Matrix operator * (const Matrix &matrix1, double escalar)
 {
 	//Retorna a função anterior, ja que esta operação e comutativa
 	return escalar*matrix1;
 }
 //Verificação de igualdade
-bool operator == (Matrix &matrix1, Matrix &matrix2)
+bool operator == (const Matrix &matrix1, const Matrix &matrix2)
 {
 	//Verifica a igualdade de dimensões
 	if((matrix1.getLines() != matrix2.getLines()) || (matrix1.getColumns() != matrix2.getColumns()))
@@ -285,7 +285,7 @@ bool operator == (Matrix &matrix1, Matrix &matrix2)
 	}
 }
 //Verificação de inegualdade
-bool operator != (Matrix &matrix1, Matrix &matrix2)
+bool operator != (const Matrix &matrix1, const Matrix &matrix2)
 {
 	return !(matrix1 == matrix2);
 }
@@ -313,7 +313,7 @@ Matrix &Matrix::operator = (Matrix const &matrix1)
 	return *this;
 }
 //Retorno do valor na posição especificada
-double &Matrix::operator() (long line, long column)
+double &Matrix::operator() (long line, long column) const
 {
 	
 	//Verifica se a posição e valida
@@ -329,7 +329,7 @@ double &Matrix::operator() (long line, long column)
 		return this->m_matrix[line + column*m_lines];
 }
 //Operador produto escalar entre dois vetores
-double dot(Matrix &matrix1, Matrix &matrix2)
+double dot(const Matrix &matrix1, const Matrix &matrix2)
 {
 	//Verificação da possibilidade do produto
 	if (matrix1.m_lines != matrix2.m_lines)
@@ -346,7 +346,7 @@ double dot(Matrix &matrix1, Matrix &matrix2)
 	}
 }
 //Operador produto vetorial entre dois vetores
-Matrix cross(Matrix &matrix1, Matrix &matrix2)
+Matrix cross(const Matrix &matrix1, const Matrix &matrix2)
 {
 	//Verificação da possibilidade do produto
 	if (matrix1.m_columns != 1 || matrix2.m_columns != 1 || matrix1.m_lines != 3 || matrix2.m_lines != 3)
@@ -364,7 +364,7 @@ Matrix cross(Matrix &matrix1, Matrix &matrix2)
 	}
 }
 //Inverte uma matriz 2x2
-Matrix invert2x2(Matrix &matrix)
+Matrix invert2x2(const Matrix &matrix)
 {
 	//Verificação da possibilidade de inversão
 	if (matrix.getColumns() != 2 || matrix.getLines() != 2)
@@ -390,7 +390,7 @@ Matrix invert2x2(Matrix &matrix)
 }
 
 //Inverte uma matriz 3x3
-Matrix invert3x3(Matrix &matrix)
+Matrix invert3x3(const Matrix &matrix)
 {
 	//Verificação da possibilidade de inversão
 	if (matrix.getColumns() != 3 || matrix.getLines() != 3)
@@ -421,7 +421,7 @@ Matrix invert3x3(Matrix &matrix)
 }
 
 //Inverte uma matriz 4x4
-Matrix invert4x4(Matrix &matrix)
+Matrix invert4x4(const Matrix &matrix)
 {
 	double v[198];
 	Matrix invM(4, 4);
@@ -493,7 +493,7 @@ Matrix invert4x4(Matrix &matrix)
 }
 
 //Inverte uma matriz 5x5
-Matrix invert5x5(Matrix &matrix)
+Matrix invert5x5(const Matrix &matrix)
 {
 	double v[481];
 	Matrix invM(5, 5);
@@ -790,7 +790,7 @@ Matrix invert5x5(Matrix &matrix)
 
 
 //Inverte uma matriz de 0x0 a 6x6 escolhendo automaticamente a função correta
-Matrix invert(Matrix &matrix)
+Matrix invert(const Matrix &matrix)
 {
 	if (matrix.getLines() == 2 && matrix.getColumns() == 2)
 		return invert2x2(matrix);
@@ -839,7 +839,7 @@ Matrix invert(Matrix &matrix)
 }
 
 //Inverte uma matriz 6x6
-Matrix invert6x6(Matrix &matrix)
+Matrix invert6x6(const Matrix &matrix)
 {
 	//Verificação da possibilidade de inversão
 	if (matrix.getColumns() != 6 || matrix.getLines() != 6)
@@ -1790,7 +1790,7 @@ Matrix invert6x6(Matrix &matrix)
 }
 
 //Operador produto tensorial entre dois vetores
-Matrix dyadic(Matrix &matrix1, Matrix &matrix2)
+Matrix dyadic(const Matrix &matrix1, const Matrix &matrix2)
 {
 	//Verificação da possibilidade do produto
 	if (matrix1.m_columns != 1 || matrix2.m_columns != 1 || matrix1.m_lines != matrix2.m_lines)
@@ -1809,7 +1809,7 @@ Matrix dyadic(Matrix &matrix1, Matrix &matrix2)
 	}
 }
 //Operador skew de um vetor
-Matrix skew(Matrix &matrix1)
+Matrix skew(const Matrix &matrix1)
 {
 	//Verificação da possibilidade do produto
 	if (matrix1.m_columns != 1 || matrix1.m_lines != 3)
@@ -1831,7 +1831,7 @@ Matrix skew(Matrix &matrix1)
 	}
 }
 //Operador axial de um vetor
-Matrix axial(Matrix &matrix1)
+Matrix axial(const Matrix &matrix1)
 {
 	//Verificação da possibilidade do produto
 	if (matrix1.m_columns != 3 || matrix1.m_lines != 3)
@@ -1849,7 +1849,7 @@ Matrix axial(Matrix &matrix1)
 	}
 }
 //Resolve o sistema linear da forma Ax=b (utilizando fatoração LU)
-Matrix fullsystem(Matrix &A, Matrix &b, int *flag_error)
+Matrix fullsystem(const Matrix &A, const Matrix &b, int *flag_error)
 {
 	int n = A.getLines();
 	int nrhs = 1;
@@ -1879,13 +1879,13 @@ Matrix fullsystem(Matrix &A, Matrix &b, int *flag_error)
 	return b;
 }
 //Retorna o endereço de uma matriz
-double* Matrix::getMatrix()
+double* Matrix::getMatrix() const
 {
 	return m_matrix;
 }
 
 //Retorna a norma de um vetor
-double norm(Matrix &matrix1)
+double norm(const Matrix &matrix1)
 {
 	if (matrix1.getColumns() != 1)
 		printf("Dimensao nao consistente para calculo da norma");
@@ -1956,7 +1956,7 @@ double norm(Matrix &matrix1)
 }
 
 //Retorna a norma de um vetor considerando somente os 4 primeiros graus de liberdade
-double norm4(Matrix &matrix1)
+double norm4(const Matrix &matrix1)
 {
 	if (matrix1.getLines() < 4)
 		printf("Error. Function norm4\n");
@@ -1972,7 +1972,7 @@ double norm4(Matrix &matrix1)
 }
 
 //Retorna a transposta de uma matriz
-Matrix transp(Matrix &matrix1)
+Matrix transp(const Matrix &matrix1)
 {
 	Matrix answer(matrix1.getColumns(),matrix1.getLines());
 	for (int j=0;j<matrix1.getColumns();j++)
@@ -2070,7 +2070,7 @@ double Cos(double a)
 	return cos(a);
 }
 //Operador Soma
-double operator + (double a, Matrix &matrix2)
+double operator + (double a, const Matrix &matrix2)
 {
 	//Verifica se as dimensões das matrizes são compativeis
 	if ((matrix2.getLines() != 1) || (matrix2.getColumns() != 1))
@@ -2088,13 +2088,13 @@ double operator + (double a, Matrix &matrix2)
 }
 
 //Produto de matrizes
-Matrix Dot(Matrix &matrix1, Matrix &matrix2)
+Matrix Dot(const Matrix &matrix1, const Matrix &matrix2)
 {
 	return matrix1*matrix2;
 }
 
 //Retorna um ponteiro de duas dimensões que aponta para a matriz  
-void Matrix::MatrixToPtr(double** ptr, int order)
+void Matrix::MatrixToPtr(double** ptr, int order) const
 {
 	for (int i = 0; i < order; i++)
 	{
