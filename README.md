@@ -17,7 +17,7 @@ The platform is coded in a way that permits embracing new elements, novel contac
 
 **Giraffe** was started as a generalization of a previous-developed finite element code, named “FemCable”, which had the objective of simulating offshore structures: risers for oil exploitation. It had implementations of geometric nonlinear beam elements and classical node-to-surface contact formulation. Since a natural expansion required including new contact models, new structural elements, and other resources, **Giraffe** was designed from scratch to have all the models included in “FemCable” and to embrace easy inclusion of new resources, using object orientation programming. **Giraffe** is under continuous development by [Prof. Alfredo Gay Neto](http://sites.poli.usp.br/p/alfredo.gay/), co-workers, and supervised students.
 
-# Building and compiling
+# Building, compiling and executing **Giraffe** using MS Windows OS
 
 You can build the Giraffe project and compile it automatically with the auxiliary batch files here provided.
 The provided batch files automatically download prerequisites from public repositories. For that, you need to install Git.
@@ -49,7 +49,7 @@ git clone https://github.com/alfredogneto/GIRAFFE.git
 
    `build.bat`: sets up the project files for [Microsoft Visual Studio](https://visualstudio.microsoft.com/) and builds **Giraffe** (Release mode by default). Both the project files and executable can be found in `./build` and `./build/Release` respectively.
 
-# Executing 
+6. Executing **Giraffe** 
 
 **Giraffe** execution is based on reading input files, with a proper syntax. Examples of input files are found in the folder `/inputs`. 
 
@@ -66,6 +66,62 @@ The folder with the input file can be located:
 
 When trying to read an input file, **Giraffe** seeks it in the sequence here presented. If not succeed, an error message is prompted to the user.
 
+# Building, compiling and executing **Giraffe** using Linux OS
+
+**Giraffe** has been built and run on Ubuntu 24.04 with GCC 13. Other recent distributions should work the same way; only the package manager commands change.
+
+1. Install the compiler, CMake, Git, Eigen and arpack-ng:
+
+```bash
+sudo apt update
+sudo apt install build-essential cmake git libeigen3-dev libarpack2-dev
+```
+
+2. Install [Intel oneMKL](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl-download.html) from Intel's APT repository with instruction as in [oneAPI APT](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl-download.html?operatingsystem=linux&linux-install=apt).
+
+3. Load the oneMKL environment. This is needed in every new terminal, both to build and to run **Giraffe**. To make it permanent, add this line to your `~/.bashrc`:
+
+```bash
+source /opt/intel/oneapi/setvars.sh
+```
+
+4. Clone the [GIRAFFE repository](https://github.com/alfredogneto/GIRAFFE.git) and [exprtk](https://github.com/ArashPartow/exprtk.git), which is used to interpret mathematical expressions in the input files:
+
+```bash
+git clone https://github.com/alfredogneto/GIRAFFE.git
+cd GIRAFFE
+git clone https://github.com/ArashPartow/exprtk.git dependencies/exprtk
+```
+
+5. Build **Giraffe** (Release mode by default):
+
+```bash
+cmake -S . -B build
+cmake --build build -j
+```
+
+The executable is created at `build/Giraffe`.
+
+6. Executing on Linux
+
+Run **Giraffe** with the name of the input file (without the `.inp` extension). From the repository root:
+
+```bash
+./build/Giraffe tutorial01
+```
+
+The input file is searched for, in this order:
+
+  1. In `./<name>/<name>.inp`, relative to the current folder;
+  2. In `$GIRAFFE_INSTALL/inputs/<name>/<name>.inp`, if the environment variable `GIRAFFE_INSTALL` is defined, or in `./inputs/<name>/<name>.inp` otherwise;
+  3. In `~/Documents/Giraffe/<name>/<name>.inp`.
+
+To run **Giraffe** from any folder, define `GIRAFFE_INSTALL` in your `~/.bashrc`:
+
+```bash
+export GIRAFFE_INSTALL=/path/to/GIRAFFE
+```
+
 # Documentation
 
 A folder `/documentation` is provided, containing **Giraffe** [user's manual](/documentation/Giraffe%20User's%20Manual%20v2.0.124.pdf) and [tutorials](/documentation/Giraffe%20Tutorials%202.0%20v21.pdf).
@@ -77,9 +133,4 @@ To compile and execute **Giraffe** you need some additional resources:
 - [exprtk](https://github.com/ArashPartow/exprtk.git), as a library used for mathematical expressions interpretation in Giraffe input files;
 - [Eigen](https://gitlab.com/libeigen/eigen.git), as a library used for mathematical operations, matrix organizations, etc.;
 - [arpack-ng](https://github.com/opencollab/arpack-ng.git), as a library used to evaluate large-scale eigenvalue problems.
-
-# Disclaimer
-
-   Currently, **Giraffe** is built and tested only with [Microsoft Visual Studio](https://visualstudio.microsoft.com/) and the MS Windows OS.
- We plan to expand it to Linux and Mac soon.
    
