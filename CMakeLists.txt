@@ -41,6 +41,12 @@ endif()
 ## Change default oneMKL interface
 set(MKL_INTERFACE lp64)
 
+## On Linux, GCC/Clang use the GNU OpenMP runtime (libgomp):
+## MKL must use the same runtime to avoid mixing two OpenMP libraries
+if(NOT WIN32)
+    set(MKL_THREADING gnu_thread)
+endif()
+
 ## specify the C++ standard
 set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
@@ -49,25 +55,53 @@ set(PROJECT_NAME Giraffe)
 ## Project name and version
 project(Giraffe VERSION 2.0.137 LANGUAGES CXX)
 
+## Single-configuration generators (Makefiles/Ninja on Linux and macOS):
+## build in Release when no build type is given
+get_property(GIRAFFE_MULTI_CONFIG GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+if(NOT GIRAFFE_MULTI_CONFIG AND NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "" FORCE)
+endif()
+
 ## Change startup project to Giraffe
 set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT Giraffe)
 
 
-## If true, the computer must have oneMKL installed, 
-# Otherwise, it is assumed that MKL DLLs will be used in .exe 
-# directory or its folder is already added to system path 
+## If true, the computer must have oneMKL installed,
+# Otherwise, it is assumed that MKL DLLs will be used in .exe
+# directory or its folder is already added to system path
 option(USE_oneMKL "MKL -> oneMKL from Intel oneAPI" ON)
 
-
-#set(EIGEN_ROOT_DIR ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/eigen/)
-#include_directories(${EIGEN_ROOT_DIR})
-
-
-
-#-- Search for oneMKL
+################################################################################
+# Dependencies
+################################################################################
+#-- oneMKL
 find_package(MKL CONFIG REQUIRED)
-#package arpack-ng
-#find_package(arpackng CONFIG REQUIRED)
+
+#-- OpenMP
+if(NOT MSVC)
+    find_package(OpenMP REQUIRED)
+endif()
+
+#-- Eigen and exprtk (header-only)
+#   First choice: the copies cloned by install_dependencies into ./dependencies
+#   Second choice (Linux/macOS): Eigen installed in the system (apt/brew)
+set(EIGEN_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/dependencies/eigen")
+if(NOT EXISTS "${EIGEN_INCLUDE_DIR}/Eigen/Dense")
+    find_package(Eigen3 3.3 REQUIRED NO_MODULE)
+    get_target_property(EIGEN_INCLUDE_DIR Eigen3::Eigen INTERFACE_INCLUDE_DIRECTORIES)
+endif()
+set(EXPRTK_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/dependencies/exprtk")
+
+#-- arpack-ng
+if(WIN32)
+    # Windows: package built by vcpkg inside ./dependencies (unchanged)
+    set(ARPACK_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/dependencies/vcpkg/packages/arpack-ng_x64-windows/include/arpack")
+    set(ARPACK_LIBRARY     "${CMAKE_CURRENT_SOURCE_DIR}/dependencies/vcpkg/packages/arpack-ng_x64-windows/lib/libarpack.lib")
+else()
+    # Linux/macOS: arpack-ng installed in the system (apt, dnf, brew...)
+    find_path(ARPACK_INCLUDE_DIR arpack.hpp PATH_SUFFIXES arpack arpack-ng REQUIRED)
+    find_library(ARPACK_LIBRARY NAMES arpack REQUIRED)
+endif()
 
 ## Organize files in solution explorer with a "filter tree"
 FILE(GLOB_RECURSE files
@@ -78,95 +112,83 @@ FILE(GLOB_RECURSE files
 set(TREE_FILES ${files})
 source_group(TREE ${CMAKE_CURRENT_SOURCE_DIR} FILES ${TREE_FILES})
 
-## Configure a header file to pass some of the CMake settings to the source code
-#configure_file(${PROJECT_NAME}Config.h.in ${PROJECT_NAME}Config.h)
-
-
 ## Other files to include in Visual Studio solution explorer
-set(FILES_TO_ADD README.md install_dependencies.bat build.bat)
-
-## Create the executable
-
+if(MSVC)
+    set(FILES_TO_ADD README.md install_dependencies.bat build.bat)
+else()
+    set(FILES_TO_ADD "")
+endif()
 
 ################################################################################
 # Target
 ################################################################################
 add_executable(${PROJECT_NAME} ${TREE_FILES} ${FILES_TO_ADD})
-#use_props(${PROJECT_NAME} "${CMAKE_CONFIGURATION_TYPES}" "${DEFAULT_CXX_PROPS}")
 set(ROOT_NAMESPACE Giraffe)
 
-################################################################################
-# Output directory
-################################################################################
-set_target_properties(${PROJECT_NAME} PROPERTIES
-    OUTPUT_DIRECTORY_DEBUG   "${CMAKE_SOURCE_DIR}/bin/${CMAKE_VS_PLATFORM_NAME}/$<CONFIG>/"
-    OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/bin/${CMAKE_VS_PLATFORM_NAME}/$<CONFIG>/"
-)
 set_target_properties(${PROJECT_NAME} PROPERTIES
     INTERPROCEDURAL_OPTIMIZATION_RELEASE "TRUE"
 )
+
 ################################################################################
 # Include directories
 ################################################################################
 target_include_directories(${PROJECT_NAME} PUBLIC
 	$<TARGET_PROPERTY:MKL::MKL,INTERFACE_INCLUDE_DIRECTORIES> # oneMKL
-	${CMAKE_CURRENT_SOURCE_DIR}/dependencies/exprtk
-	${CMAKE_CURRENT_SOURCE_DIR}/dependencies/eigen
-	${CMAKE_CURRENT_SOURCE_DIR}/dependencies/vcpkg/packages/arpack-ng_x64-windows/include/arpack
+	${EXPRTK_INCLUDE_DIR}
+	${EIGEN_INCLUDE_DIR}
+	${ARPACK_INCLUDE_DIR}
 )
 
-target_link_libraries(${PROJECT_NAME} 
-PUBLIC 
-	$<LINK_ONLY:MKL::MKL> 
-	${CMAKE_CURRENT_SOURCE_DIR}/dependencies/vcpkg/packages/arpack-ng_x64-windows/lib/libarpack.lib
+target_link_libraries(${PROJECT_NAME}
+PUBLIC
+	$<LINK_ONLY:MKL::MKL>
+	${ARPACK_LIBRARY}
 	)
+
+if(NOT MSVC)
+    target_link_libraries(${PROJECT_NAME} PUBLIC OpenMP::OpenMP_CXX)
+endif()
 
 ################################################################################
 # Compile definitions
 ################################################################################
-target_compile_definitions(${PROJECT_NAME} PRIVATE
-    "_CRT_SECURE_NO_WARNINGS;"
-    "_MBCS"
-)
-
-##
-## Define different options for oneMKL or DLLs
-##
-#set(ADDITIONAL_LIBRARY_DEPENDENCIES "arpack_win64")
-	
-target_compile_options(${PROJECT_NAME} 
-  PUBLIC 
-	$<TARGET_PROPERTY:MKL::MKL,INTERFACE_COMPILE_OPTIONS>
-  PRIVATE
-	$<$<CXX_COMPILER_ID:MSVC>:/W3> # '/WX' to treat warnings as erros in VS
-	$<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -Wextra -pedantic> # '-Werror' to treat warnings as errors in other compilers
-	$<$<CONFIG:Debug>:
-		/Od;
-		/sdl;
-		/bigobj
-	>
-	$<$<CONFIG:Release>:
-		/O2;
-		/Oi;
-		/sdl-;
-		/Gy
-	>
-	/MP;
-	/W3;
-	${DEFAULT_CXX_DEBUG_INFORMATION_FORMAT};
-	${DEFAULT_CXX_EXCEPTION_HANDLING};
-	/openmp
-	)
-
-
-## Compiler flags
-if (MSVC)
-	# Precompiled header 
-    #set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /YuPCH.h /FIPCH.h")
-	#set_source_files_properties(src/PCH.cpp	PROPERTIES COMPILE_FLAGS "/YcPCH.h")
-	# Change the Visual Studio working directory
-	set_target_properties(${PROJECT_NAME} PROPERTIES
-		#VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}/inputs")
-		VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
+if(MSVC)
+    target_compile_definitions(${PROJECT_NAME} PRIVATE
+        "_CRT_SECURE_NO_WARNINGS;"
+        "_MBCS"
+    )
 endif()
 
+################################################################################
+# Compile options
+################################################################################
+target_compile_options(${PROJECT_NAME}
+  PUBLIC
+	$<TARGET_PROPERTY:MKL::MKL,INTERFACE_COMPILE_OPTIONS>
+	)
+
+if(MSVC)
+    # Visual Studio (unchanged)
+    target_compile_options(${PROJECT_NAME} PRIVATE
+        /W3
+        $<$<CONFIG:Debug>:/Od /sdl /bigobj>
+        $<$<CONFIG:Release>:/O2 /Oi /sdl- /Gy>
+        /MP
+        /openmp
+    )
+else()
+    # GCC / Clang (Linux and macOS)
+    target_compile_options(${PROJECT_NAME} PRIVATE
+        -Wall
+        $<$<CONFIG:Debug>:-O0 -g>
+        $<$<CONFIG:Release>:-O2>
+    )
+endif()
+
+
+## Visual Studio specific settings
+if (MSVC)
+	# Change the Visual Studio working directory
+	set_target_properties(${PROJECT_NAME} PROPERTIES
+		VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
+endif()

@@ -293,6 +293,8 @@ bool IO::ReadFile(int argc, char* argv[])
 			strcpy(variable, "GIRAFFE_INSTALL");
 			//reads the environment variable
 			dir_install = std::getenv(variable);
+			if (dir_install == NULL)       
+				dir_install = (char*)".";    
 			strcpy(db.folder_name, dir_install);
 			strcat(db.folder_name, "/inputs/");
 			strcat(db.folder_name, name_input);
@@ -307,9 +309,18 @@ bool IO::ReadFile(int argc, char* argv[])
 				char* dir_user;
 				//saves the name of the required environment variable
 				char variable[20];
-				strcpy(variable, "PUBLIC");
+
+				#ifdef _WIN32
+					strcpy(variable, "PUBLIC");
+				#else
+					strcpy(variable, "HOME");
+				#endif
+
 				//reads the environment variable
 				dir_user = std::getenv(variable);
+				if (dir_user == NULL)
+					dir_user = (char*)".";
+
 				strcpy(db.folder_name, dir_user);
 				strcat(db.folder_name, "/Documents/Giraffe/");
 				//checks if there is a folder called "Giraffe" in this directory
@@ -768,7 +779,8 @@ bool ReadComment(FILE *f, char* s, int dim_char)
 	{
 		//Leitura ate encontrar o caracter de fim de linha
 		while (s[0] != '\n')
-			fscanf(f, "%c", s);
+			if (fscanf(f, "%c", s) != 1)
+				break;
 		read = true;
 	}
 	if (s[0] == '/' && s[1] == '*')//bloco de comentario
@@ -788,7 +800,8 @@ bool ReadComment(FILE *f, char* s, int dim_char)
 		while (exit == false)
 		{
 			//Leitura do primeiro caracter
-			fscanf(f, "%c", c1);
+			if (fscanf(f, "%c", c1) != 1)
+				break;
 			//Se encontrou o primeiro caracter da saida do comentario - tenta verificar o segundo caracter para confirmar saida
 			if (c1[0] == '*')
 			{

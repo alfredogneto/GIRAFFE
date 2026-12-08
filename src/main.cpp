@@ -25,6 +25,7 @@ int main(int argc, char* argv[])
 	Errors errors;							//Criação de objeto Errors para checar inconsistencia de dados
 	bool readOK = io.ReadFile(argc,argv);	//Lê arquivo de entrada
 	bool checkOK = errors.CheckErrors();	//Checa erros
+	int exit_code = 0;
 	if (readOK == true && checkOK == true)
 	{
 		db.myprintf("GIRAFFE simulation output report. Version %s.\nFile name: %s\n\n", db.version, db.file_name);
@@ -53,6 +54,8 @@ int main(int argc, char* argv[])
 				i++;
 			}
 			db.post_files->EndPostFiles(db.number_solutions + 1);	//solução combinada - end
+			if (converged == false)
+				exit_code = 2;	//solução combinada - end
 		}
 		//End Monitor
 		if (db.monitor_exist == true)
@@ -67,9 +70,11 @@ int main(int argc, char* argv[])
 		//Escreve arquivo de saida
 		io.WriteFile();					
 	}
+	else
+		exit_code = 1;
 	cout << "\nGiraffe execution has finished.\n"; 
 	if (argc <= 1)
 		PauseConsole();
-	return 0;
+	return exit_code;
 	
 }

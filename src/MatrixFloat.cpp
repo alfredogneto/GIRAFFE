@@ -410,7 +410,7 @@ float &MatrixFloat::operator() (long line, long column) const
 	//Verifica se a posição e valida
 	if(line > this->m_lines-1 || column > this->m_columns-1 || line < 0 || column < 0)
 	{
-		printf("Not valid position accessed in matrix! (%d,%d)\n",line,column);
+		printf("Not valid position accessed in matrix! (%ld,%ld)\n",line,column);
 		float* ret = new float[1];
 		ret[0] = 0;
 		return ret[0];
